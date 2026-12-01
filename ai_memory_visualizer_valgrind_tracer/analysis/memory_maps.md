@@ -178,6 +178,17 @@ A l i c e \0
 
 The structure stores the pointer to the name and the age value `30`.
 
+### Memory Ownership
+
+The `main()` function owns the Person pointers returned by
+`person_new()` and is responsible for releasing their allocations.
+
+Each Person structure also owns its separately allocated name
+buffer. Both allocations must be freed individually.
+
+Freeing the Person structure does not automatically free its
+name buffer.
+
 **Step 2: Creating Bob**
 
 ```c
