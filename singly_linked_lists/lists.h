@@ -2,6 +2,12 @@
 #define LISTS_H
 #include <stddef.h>
 
+/**
+ * struct list_s - singly linked list node
+ * @str: string stored in the node
+ * @len: length of the string
+ * @next: pointer to the next node
+ */
 typedef struct list_s
 {
 	char *str;
