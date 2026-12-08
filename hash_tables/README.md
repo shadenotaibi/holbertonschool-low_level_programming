@@ -1,0 +1,1 @@
+this directory is for hash tables labs at holbertons.
