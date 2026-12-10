@@ -4,11 +4,12 @@
 #include <string.h>
 
 /**
- * key_index - gets the index of a key in the hash table
- * @key: the key to search for
- * @size: the size of the hash table array
+ * hash_table_set - adds or updates an element in a hash table
+ * @ht: the hash table
+ * @key: the key
+ * @value: the value associated with the key
  *
- * Return: the index of the key
+ * Return: 1 if successful, 0 otherwise
  */
 int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 {
@@ -36,6 +37,7 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 			current->value = new_value;
 			return (1);
 		}
+		current = current->next;
 	}
 
 	new_node = malloc(sizeof(hash_node_t));
