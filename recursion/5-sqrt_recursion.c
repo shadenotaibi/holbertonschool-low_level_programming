@@ -7,7 +7,7 @@
  *
  * Return: The square root, or -1 if none exists
  */
-sqrt_helper(int n, int guess)
+int _sqrt_helper(int n, int guess)
 {
 	if (guess * guess == n)
 		return (guess);
