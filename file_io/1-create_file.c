@@ -1,15 +1,15 @@
 #include "main.h"
 
 /**
- * read_textfile - Reads a text file and prints it to the standard output
- * @filename: The name of the file to read
- * @letters: The number of letters to read and print
+ * create_file - Creates a file and writes text to it
+ * @filename: The name of the file to create
+ * @text_content: The text to write to the file
  *
- * Return: The number of letters read and printed, or 0 on failure
+ * Return: 1 on success, or -1 on failure
  */
 int create_file(const char *filename, char *text_content)
 {
-	int fd, bytes_written;
+	int fd, bytes_written, len;
 
 	if (filename == NULL)
 		return (-1);
@@ -20,14 +20,23 @@ int create_file(const char *filename, char *text_content)
 
 	if (text_content != NULL)
 	{
-		bytes_written = write(fd, text_content, _strlen(text_content));
-		if (bytes_written == -1)
+		len = 0;
+		while (text_content[len] != '\0')
+			len++;
+
+		if (len > 0)
 		{
-			close(fd);
-			return (-1);
+			bytes_written = write(fd, text_content, len);
+			if (bytes_written != len)
+			{
+				close(fd);
+				return (-1);
+			}
 		}
 	}
 
-	close(fd);
+	if (close(fd) == -1)
+		return (-1);
+
 	return (1);
 }
