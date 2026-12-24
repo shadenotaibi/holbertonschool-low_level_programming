@@ -3,7 +3,7 @@
 /**
  * str_len - Returns the length of a string
  * @s: The string to measure
- * 
+ *
  * Return: The length of the string
  */
 int str_len(char *s)
@@ -18,7 +18,7 @@ int str_len(char *s)
  * @s: The string to check
  * @start: The starting index
  * @end: The ending index
- * 
+ *
  * Return: 1 if the string is a palindrome, 0 otherwise
  */
 int check(char *s, int start, int end)
@@ -33,7 +33,7 @@ int check(char *s, int start, int end)
 /**
  * is_palindrome - Checks if a string is a palindrome
  * @s: The string to check
- * 
+ *
  * Return: 1 if the string is a palindrome, 0 otherwise
  */
 int is_palindrome(char *s)
