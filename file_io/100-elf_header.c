@@ -186,12 +186,14 @@ int main(int argc, char *argv[])
 	n = read(fd, buf, 32);
 	if (n != 32)
 	{
-		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n", argv[1]);
+		dprintf(STDERR_FILENO, "Error: Can't read from file %s\n",
+			 argv[1]);
 		exit(98);
 	}
 	if (buf[0] != 0x7f || buf[1] != 'E' || buf[2] != 'L' || buf[3] != 'F')
 	{
-		dprintf(STDERR_FILENO, "Error: %s is not an ELF file\n", argv[1]);
+		dprintf(STDERR_FILENO, "Error: %s is not an ELF file\n",
+			 argv[1]);
 		exit(98);
 	}
 	close(fd);
