@@ -1,7 +1,11 @@
 #include "main.h"
 
 /**
- * 
+ * wildcmp - Compares two strings, where s2 may contain wildcards
+ * @s1: The string to compare
+ * @s2: The pattern, where '*' replaces any string, even an empty one
+ *
+ * Return: 1 if the strings can be considered identical, otherwise 0
  */
 int wildcmp(char *s1, char *s2)
 {
