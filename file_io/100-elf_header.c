@@ -2,6 +2,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <stdlib.h>
+#include <elf.h>
 
 /**
  * print_osabi - Prints the OS/ABI of an ELF header
@@ -152,7 +153,7 @@ void print_version(unsigned char *buf)
 {
 	printf("  %-35s", "Version:");
 	printf("%d", buf[6]);
-	if (buf[6] == 1)
+	if (buf[6] == EV_CURRENT)
 		printf(" (current)");
 	printf("\n");
 	print_osabi(buf);
